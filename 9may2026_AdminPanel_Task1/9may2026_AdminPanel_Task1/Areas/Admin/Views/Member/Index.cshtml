@@ -1,0 +1,61 @@
+﻿@model IEnumerable<Dewi>
+@{
+    int count = 1;
+}
+<div class="row">
+    <div class="col-lg-12 grid-margin stretch-card">
+        <div class="card">
+            <div class="card-body">
+                <h4 class="card-title">Member table</h4>
+                <a class="btn btn-primary" asp-controller="Member" asp-action="Create">Create Member</a>
+                <div class="table-responsive pt-3">
+                    <table class="table table-dark">
+                        <thead>
+                            <tr>
+                                <th>
+                                    Count
+                                </th>
+                                <th>
+                                    Image
+                                </th>
+                                <th>
+                                    Name
+                                </th>
+                                <th>
+                                    Position
+                                </th>
+                                <th>
+                                    Settings
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>
+                                        @count
+                                    </td>
+                                    <td>
+                                        <img src="~/assets/img/team/@item.ImageURL" />
+                                    </td>
+                                    <td>
+                                        @item.Name
+                                    </td>
+                                    <td>
+                                        @item.Position
+                                    </td>
+                                    <td><a>Update</a>
+                                        <a>Delete</a></td>
+                                </tr>
+                                count++;
+                            }
+                        
+                    
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+</div>
